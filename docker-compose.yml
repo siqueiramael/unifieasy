@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  unifi-network-application: # O nome do nosso serviço
+    image: lscr.io/linuxserver/unifi-network-application:latest
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Sao_Paulo
+    volumes:
+      - ./config:/config # EasyPanel vai gerenciar este volume
+    restart: unless-stopped
